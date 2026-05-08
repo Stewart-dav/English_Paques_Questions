@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Parques Questions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=
+  Oswald:wght@400;600;700&family=Roboto+Slab:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="Icono.jpg">
+  <style>
+    :root {
+      --navy: #0A1931;
+      --red: #BF0A30;
+      --white: #F5F5F0;
+      --gold: #F4C430;
+      --silver: #C0C0C0;
+      --easy: #1a7a1a;
+      --medium: #c47a00;
+      --hard: #a00000;
+      --easy-bg: #0d3d0d;
+      --medium-bg: #3d2600;
+      --hard-bg: #3d0000;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--navy);
+      color: var(--white);
+      font-family: 'Roboto Slab', serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Stars background */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-image:
+        radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 30% 50%, rgba(255,255,255,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 50% 10%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 70% 70%, rgba(255,255,255,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 90% 35%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 20% 80%, rgba(255,255,255,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 60% 90%, rgba(255,255,255,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 80% 15%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 45% 60%, rgba(255,255,255,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 15% 45%, rgba(255,255,255,0.5) 0%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    /* HEADER */
+    header {
+      text-align: center;
+      padding: 30px 0 20px;
+      position: relative;
+    }
+
+    .flag-stripe {
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--red) 0px, var(--red) 33.33%,
+        var(--white) 33.33%, var(--white) 66.66%,
+        #002868 66.66%, #002868 100%
+      );
+      border-radius: 3px;
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.8rem, 10vw, 5.5rem);
+      letter-spacing: 6px;
+      color: var(--white);
+      text-shadow: 3px 3px 0 var(--red), 6px 6px 0 rgba(0,0,0,0.4);
+      line-height: 1;
+    }
+
+    header h1 span {
+      color: var(--gold);
+    }
+
+    header p.subtitle {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(0.85rem, 3vw, 1.1rem);
+      letter-spacing: 4px;
+      color: var(--silver);
+      text-transform: uppercase;
+      margin-top: 10px;
+    }
+
+    .stars-row {
+      margin: 12px 0;
+      font-size: 1.2rem;
+      letter-spacing: 8px;
+      color: var(--gold);
+    }
+
+    /* TABS NAV */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin: 28px 0 0;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 100px;
+      padding: 12px 8px;
+      border: none;
+      border-radius: 4px 4px 0 0;
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(0.85rem, 3vw, 1.1rem);
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: rgba(255,255,255,0.08);
+      color: var(--silver);
+      border-bottom: 3px solid transparent;
+    }
+
+    .tab-btn.easy    { border-bottom-color: #2ecc40; }
+    .tab-btn.medium  { border-bottom-color: var(--gold); }
+    .tab-btn.hard    { border-bottom-color: var(--red); }
+
+    .tab-btn.active.easy   { background: var(--easy-bg); color: #5ef05e; border-bottom-color: #5ef05e; }
+    .tab-btn.active.medium { background: var(--medium-bg); color: var(--gold); border-bottom-color: var(--gold); }
+    .tab-btn.active.hard   { background: var(--hard-bg); color: #ff6666; border-bottom-color: #ff6666; }
+
+    .tab-btn:hover { filter: brightness(1.3); }
+
+    /* SECTION PANEL */
+    .panel {
+      display: none;
+      border-radius: 0 4px 8px 8px;
+      overflow: hidden;
+    }
+    .panel.active { display: block; }
+
+    /* RANDOM QUESTION CARD */
+    .random-zone {
+      padding: 24px 20px 20px;
+      text-align: center;
+      position: relative;
+    }
+    .panel.easy-panel   .random-zone { background: var(--easy-bg); border-bottom: 1px solid #1e5c1e; }
+    .panel.medium-panel .random-zone { background: var(--medium-bg); border-bottom: 1px solid #5c3a00; }
+    .panel.hard-panel   .random-zone { background: var(--hard-bg); border-bottom: 1px solid #5c0000; }
+
+    .random-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 32px;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+    .random-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.6); }
+    .random-btn:active { transform: translateY(0); }
+
+    .easy-panel   .random-btn { background: #2ecc40; color: #000; }
+    .medium-panel .random-btn { background: var(--gold); color: #000; }
+    .hard-panel   .random-btn { background: var(--red); color: #fff; }
+
+    .random-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+    .random-display {
+      margin-top: 18px;
+      min-height: 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .random-q {
+      font-family: 'Roboto Slab', serif;
+      font-size: clamp(1rem, 4vw, 1.35rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.4;
+      max-width: 700px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.35s, transform 0.35s;
+    }
+    .random-q.show { opacity: 1; transform: translateY(0); }
+
+    .random-meta {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0;
+      transition: opacity 0.35s 0.1s;
+    }
+    .random-meta.show { opacity: 0.6; }
+
+    .easy-panel   .random-meta { color: #5ef05e; }
+    .medium-panel .random-meta { color: var(--gold); }
+    .hard-panel   .random-meta { color: #ff9999; }
+
+    .reveal-answer-btn {
+      margin-top: 4px;
+      padding: 8px 22px;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      border-radius: 30px;
+      background: transparent;
+      color: var(--white);
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.3s 0.2s, background 0.2s;
+      pointer-events: none;
+    }
+    .reveal-answer-btn.show { opacity: 1; pointer-events: auto; }
+    .reveal-answer-btn:hover { background: rgba(255,255,255,0.1); }
+
+    .random-answer {
+      font-family: 'Roboto Slab', serif;
+      font-size: clamp(0.85rem, 3vw, 1.05rem);
+      color: #ccc;
+      font-style: italic;
+      max-width: 680px;
+      margin-top: 4px;
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity 0.3s, max-height 0.3s;
+    }
+    .random-answer.show { opacity: 1; max-height: 100px; }
+
+    /* DIVIDER */
+    .panel-divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+    }
+
+    /* QUESTION LIST */
+    .question-list {
+      padding: 0;
+      background: rgba(0,0,0,0.25);
+    }
+
+    .q-item {
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      align-items: start;
+      gap: 12px;
+      padding: 16px 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .q-item:last-child { border-bottom: none; }
+    .q-item:hover { background: rgba(255,255,255,0.04); }
+
+    .q-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      line-height: 1;
+      text-align: center;
+      padding-top: 3px;
+    }
+    .easy-panel   .q-num { color: #4ddd4d; }
+    .medium-panel .q-num { color: var(--gold); }
+    .hard-panel   .q-num { color: #ff6666; }
+
+    .q-content { min-width: 0; }
+
+    .q-text {
+      font-size: clamp(0.85rem, 2.5vw, 0.98rem);
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--white);
+    }
+
+    .q-answer {
+      font-size: clamp(0.75rem, 2vw, 0.85rem);
+      font-style: italic;
+      color: rgba(255,255,255,0.5);
+      margin-top: 4px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s, margin-top 0.3s;
+    }
+    .q-answer.open { max-height: 80px; margin-top: 6px; }
+
+    .q-tense {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 12px;
+      white-space: nowrap;
+      align-self: flex-start;
+      margin-top: 3px;
+    }
+    .tense-Present-Simple   { background: rgba(30,144,255,0.2); color: #6ab4ff; border: 1px solid rgba(30,144,255,0.3); }
+    .tense-Past-Simple      { background: rgba(180,100,0,0.2);  color: #ffb84d; border: 1px solid rgba(180,100,0,0.3); }
+    .tense-Future-Will-     { background: rgba(120,0,180,0.2);  color: #cc80ff; border: 1px solid rgba(120,0,180,0.3); }
+    .tense-Future-Going-to- { background: rgba(0,140,100,0.2);  color: #4dffc0; border: 1px solid rgba(0,140,100,0.3); }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 24px 0 0;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.25);
+      text-transform: uppercase;
+    }
+
+    /* SCROLL TO TOP */
+    #scrollTop {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--red);
+      border: none;
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      z-index: 99;
+    }
+    #scrollTop.visible { opacity: 1; pointer-events: auto; }
+
+    /* SEARCH */
+    .search-bar {
+      width: 100%;
+      padding: 12px 16px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 6px;
+      color: var(--white);
+      font-family: 'Roboto Slab', serif;
+      font-size: 0.9rem;
+      margin: 16px 0;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-bar::placeholder { color: rgba(255,255,255,0.3); }
+    .search-bar:focus { border-color: rgba(255,255,255,0.4); }
+
+    .no-results {
+      text-align: center;
+      padding: 24px;
+      color: rgba(255,255,255,0.3);
+      font-style: italic;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 500px) {
+      .q-item { grid-template-columns: 36px 1fr auto; gap: 8px; padding: 14px 12px; }
+      .q-num { font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="flag-stripe"></div>
+    <h1>ENGLISH <span>QUESTIONS</span></h1>
+    <div class="stars-row">★ ★ ★ ★ ★</div>
+    <p class="subtitle">Practice · Learn · Master</p>
+  </header>
+
+  <input class="search-bar" type="search" id="globalSearch" placeholder="🔍  Search any question…" autocomplete="off" />
+
+  <div class="tabs">
+    <button class="tab-btn easy active" onclick="switchTab('easy')">⬟ Easy &nbsp;(20)</button>
+    <button class="tab-btn medium" onclick="switchTab('medium')">◈ Medium (20)</button>
+    <button class="tab-btn hard" onclick="switchTab('hard')">◆ Hard &nbsp;(20)</button>
+  </div>
+
+  <!-- EASY PANEL -->
+  <div class="panel easy-panel active" id="panel-easy">
+    <div class="random-zone">
+      <button class="random-btn" onclick="pickRandom('easy')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+        Random Easy Question
+      </button>
+      <div class="random-display">
+        <div class="random-q" id="random-q-easy"></div>
+        <div class="random-meta" id="random-meta-easy"></div>
+        <button class="reveal-answer-btn" id="reveal-easy" onclick="revealAnswer('easy')">Show Answer</button>
+        <div class="random-answer" id="random-ans-easy"></div>
+      </div>
+    </div>
+    <div class="panel-divider"></div>
+    <div class="question-list" id="list-easy"></div>
+  </div>
+
+  <!-- MEDIUM PANEL -->
+  <div class="panel medium-panel" id="panel-medium">
+    <div class="random-zone">
+      <button class="random-btn" onclick="pickRandom('medium')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+        Random Medium Question
+      </button>
+      <div class="random-display">
+        <div class="random-q" id="random-q-medium"></div>
+        <div class="random-meta" id="random-meta-medium"></div>
+        <button class="reveal-answer-btn" id="reveal-medium" onclick="revealAnswer('medium')">Show Answer</button>
+        <div class="random-answer" id="random-ans-medium"></div>
+      </div>
+    </div>
+    <div class="panel-divider"></div>
+    <div class="question-list" id="list-medium"></div>
+  </div>
+
+  <!-- HARD PANEL -->
+  <div class="panel hard-panel" id="panel-hard">
+    <div class="random-zone">
+      <button class="random-btn" onclick="pickRandom('hard')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+        Random Hard Question
+      </button>
+      <div class="random-display">
+        <div class="random-q" id="random-q-hard"></div>
+        <div class="random-meta" id="random-meta-hard"></div>
+        <button class="reveal-answer-btn" id="reveal-hard" onclick="revealAnswer('hard')">Show Answer</button>
+        <div class="random-answer" id="random-ans-hard"></div>
+      </div>
+    </div>
+    <div class="panel-divider"></div>
+    <div class="question-list" id="list-hard"></div>
+  </div>
+
+  <footer>
+    <p>★ &nbsp; Parques Game &nbsp; ★ &nbsp; All levels &nbsp; ★</p>
+  </footer>
+</div>
+
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  const data = {
+    easy: [
+      { n:1,  q:"Do you like to drink coffee in the morning?",     a:"Yes, I love coffee.",                         t:"Present Simple"   },
+      { n:2,  q:"Did you watch TV yesterday evening?",             a:"No, I didn't watch TV.",                      t:"Past Simple"      },
+      { n:3,  q:"Will you go to the park this weekend?",           a:"Yes, I will go if it's sunny.",               t:"Future (Will)"     },
+      { n:4,  q:"Does it rain a lot in your city?",                a:"Yes, it rains quite often.",                  t:"Present Simple"   },
+      { n:5,  q:"Did you eat breakfast today?",                    a:"Yes, I had eggs and toast.",                  t:"Past Simple"      },
+      { n:6,  q:"Are you going to study tonight?",                 a:"Yes, I am going to study English.",           t:"Future (Going to)" },
+      { n:7,  q:"Do you have any pets at home?",                   a:"I have a small dog.",                         t:"Present Simple"   },
+      { n:8,  q:"Where did you go on your last vacation?",         a:"I went to the beach.",                        t:"Past Simple"      },
+      { n:9,  q:"Will you be at home at 8:00 PM?",                 a:"Yes, I will be there.",                       t:"Future (Will)"     },
+      { n:10, q:"How do you go to work or school?",                a:"I usually take the bus.",                     t:"Present Simple"   },
+      { n:11, q:"Did you see your friends last weekend?",          a:"Yes, we went to a restaurant.",               t:"Past Simple"      },
+      { n:12, q:"Is it going to be cold tomorrow?",                a:"I think it's going to be very cold.",         t:"Future (Going to)" },
+      { n:13, q:"Do you play any musical instruments?",            a:"No, I don't play any.",                       t:"Present Simple"   },
+      { n:14, q:"Was the weather good yesterday?",                 a:"Yes, it was a beautiful day.",                t:"Past Simple"      },
+      { n:15, q:"Will you learn a new language next year?",        a:"I hope I will learn French.",                 t:"Future (Will)"     },
+      { n:16, q:"What time do you usually go to bed?",             a:"I go to bed at 11:00 PM.",                   t:"Present Simple"   },
+      { n:17, q:"Did you find your keys this morning?",            a:"Yes, they were on the table.",                t:"Past Simple"      },
+      { n:18, q:"Are they going to visit us soon?",                a:"Yes, they are going to visit in June.",       t:"Future (Going to)" },
+      { n:19, q:"Do you enjoy cooking for your family?",           a:"Yes, it's very relaxing for me.",             t:"Present Simple"   },
+      { n:20, q:"Did it sun a lot yesterday?",                        a:"No, it didn't snow at all.",                  t:"Past Simple"      },
+    ],
+    medium: [
+      { n:21, q:"How often do you check your email during the day?",          a:"I check it about five times a day.",               t:"Present Simple"   },
+      { n:22, q:"What did you do when you finished SENA?",                    a:"I started working in a store.",                    t:"Past Simple"      },
+      { n:23, q:"Where are you going to live in five years?",                 a:"I'm going to live in a bigger city.",              t:"Future (Going to)" },
+      { n:24, q:"Why do people prefer to live in big cities?",                a:"Because there are more job opportunities.",        t:"Present Simple"   },
+      { n:25, q:"How did you learn to ride a bicycle?",                       a:"My father taught me when I was six.",              t:"Past Simple"      },
+      { n:26, q:"Will IA do most house chores in the future?",            a:"Yes, I believe they will.",                        t:"Future (Will)"     },
+      { n:27, q:"Does technology make our lives easier or harder?",           a:"I think it makes our lives much easier.",          t:"Present Simple"   },
+      { n:28, q:"When did you last buy something expensive?",                 a:"I bought a new laptop last month.",                t:"Past Simple"      },
+      { n:29, q:"Are you going to buy a new car soon?",                       a:"No, I'm going to save my money instead.",         t:"Future (Going to)" },
+      { n:30, q:"What kind of music do you usually listen to?",               a:"I enjoy listening to pop and rock.",               t:"Present Simple"   },
+      { n:31, q:"How did people communicate before the internet?",            a:"They wrote letters and used landline phones.",     t:"Past Simple"      },
+      { n:32, q:"Will the world be different in twenty years?",               a:"Yes, it will change significantly.",               t:"Future (Will)"     },
+      { n:33, q:"Why is it important to learn a second language?",            a:"It opens up many professional doors.",             t:"Present Simple"   },
+      { n:34, q:"Did you have a favorite toy when you were a child?",         a:"Yes, I had a small blue car.",                     t:"Past Simple"      },
+      { n:35, q:"Is the climate going to change even more?",                  a:"Yes, scientists say it's going to change.",        t:"Future (Going to)" },
+      { n:36, q:"How many hours of sleep does a person need?",                a:"Most people need about eight hours.",              t:"Present Simple"   },
+      { n:37, q:"Where did you stay during your last trip?",                  a:"I stayed at a very small hotel.",                  t:"Past Simple"      },
+      { n:38, q:"Will you start a new project next month?",                   a:"Yes, I will start a fitness routine.",             t:"Future (Will)"     },
+      { n:39, q:"Do you think exercise improves mental health?",              a:"Absolutely, it helps reduce stress.",              t:"Present Simple"   },
+      { n:40, q:"Did you enjoy the last book you read?",                      a:"Yes, it was very interesting.",                    t:"Past Simple"      },
+    ],
+    hard: [
+      { n:41, q:"How does globalization affect local cultures?",                            a:"It creates a mix of traditions and customs.",             t:"Present Simple"   },
+      { n:42, q:"What were the consequences of the industrial revolution?",                 a:"It led to massive urban growth and new tech.",            t:"Past Simple"      },
+      { n:43, q:"Will artificial intelligence eventually replace creative jobs?",           a:"It might assist, but it won't replace soul.",             t:"Future (Will)"     },
+      { n:44, q:"What role does education play in reducing poverty?",                       a:"It provides the tools for better opportunities.",         t:"Present Simple"   },
+      { n:45, q:"How did ancient civilizations manage to build monuments?",                 a:"They used advanced math and huge labor forces.",          t:"Past Simple"      },
+      { n:46, q:"Is humanity going to colonize other planets soon?",                        a:"It's going to take many more decades.",                   t:"Future (Going to)" },
+      { n:47, q:"Why do economic recessions happen periodically?",                          a:"They occur due to market imbalances.",                    t:"Present Simple"   },
+      { n:48, q:"How did the invention of the wheel change history?",                       a:"It revolutionized transport and trade.",                  t:"Past Simple"      },
+      { n:49, q:"Will renewable energy replace fossil fuels entirely?",                     a:"Yes, it will be necessary for survival.",                 t:"Future (Will)"     },
+      { n:50, q:"How does social media influence public opinion?",                          a:"It spreads information—and misinformation—fast.",         t:"Present Simple"   },
+      { n:51, q:"Did the explorers realize they found a new continent?",                    a:"Initially, many thought they were in Asia.",              t:"Past Simple"      },
+      { n:52, q:"What are you going to do to improve your community?",                      a:"I'm going to volunteer at a local shelter.",              t:"Future (Going to)" },
+      { n:53, q:"How do different languages shape the way we think?",                       a:"They emphasize different aspects of reality.",            t:"Present Simple"   },
+      { n:54, q:"What inspired the great artists of the Renaissance?",                      a:"They were inspired by classical antiquity.",              t:"Past Simple"      },
+      { n:55, q:"Will the gap between rich and poor countries close?",                      a:"It will only close with better global policies.",         t:"Future (Will)"     },
+      { n:56, q:"What determines the value of a currency?",                                 a:"It is determined by supply, demand, and stability.",      t:"Present Simple"   },
+      { n:57, q:"Did the pandemic change the way we work forever?",                         a:"Yes, it made remote work very common.",                   t:"Past Simple"      },
+      { n:58, q:"Is virtual reality going to change education?",                            a:"Yes, it's going to make learning immersive.",             t:"Future (Going to)" },
+      { n:59, q:"How do democratic systems maintain balance?",                              a:"Through a system of checks and balances.",                t:"Present Simple"   },
+      { n:60, q:"What did philosophers argue about during the Enlightenment?",              a:"They argued about reason and individual rights.",         t:"Past Simple"      },
+    ]
+  };
+
+  // Render all lists
+  function renderList(level, filter = '') {
+    const container = document.getElementById('list-' + level);
+    const items = data[level].filter(item =>
+      !filter || item.q.toLowerCase().includes(filter) || item.a.toLowerCase().includes(filter)
+    );
+    if (items.length === 0) {
+      container.innerHTML = '<div class="no-results">No questions match your search.</div>';
+      return;
+    }
+    container.innerHTML = items.map(item => `
+      <div class="q-item" onclick="toggleAnswer(this)">
+        <div class="q-num">${item.n}</div>
+        <div class="q-content">
+          <div class="q-text">${item.q}</div>
+          <div class="q-answer">${item.a}</div>
+        </div>
+        <div class="q-tense tense-${item.t.replace(/[\s()]/g,'-')}">${item.t}</div>
+      </div>
+    `).join('');
+  }
+
+  function toggleAnswer(el) {
+    const ans = el.querySelector('.q-answer');
+    ans.classList.toggle('open');
+  }
+
+  // Tab switching
+  let activeTab = 'easy';
+  function switchTab(level) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelector('.tab-btn.' + level).classList.add('active');
+    document.getElementById('panel-' + level).classList.add('active');
+    activeTab = level;
+  }
+
+  // Random question
+  const lastRandom = { easy: null, medium: null, hard: null };
+  function pickRandom(level) {
+    const pool = data[level];
+    let idx;
+    do { idx = Math.floor(Math.random() * pool.length); }
+    while (pool.length > 1 && idx === lastRandom[level]);
+    lastRandom[level] = idx;
+    const item = pool[idx];
+
+    // reset answer
+    const ansEl = document.getElementById('random-ans-' + level);
+    const revBtn = document.getElementById('reveal-' + level);
+    ansEl.classList.remove('show');
+    revBtn.classList.remove('show');
+    ansEl.textContent = item.a;
+
+    const qEl = document.getElementById('random-q-' + level);
+    const mEl = document.getElementById('random-meta-' + level);
+    qEl.classList.remove('show');
+    mEl.classList.remove('show');
+    void qEl.offsetWidth;
+    qEl.textContent = `"${item.q}"`;
+    mEl.textContent = `#${item.n} · ${item.t}`;
+    setTimeout(() => { qEl.classList.add('show'); mEl.classList.add('show'); revBtn.classList.add('show'); }, 20);
+  }
+
+  function revealAnswer(level) {
+    document.getElementById('random-ans-' + level).classList.add('show');
+    document.getElementById('reveal-' + level).classList.remove('show');
+  }
+
+  // Search
+  let searchTimeout;
+  document.getElementById('globalSearch').addEventListener('input', function() {
+    clearTimeout(searchTimeout);
+    const val = this.value.trim().toLowerCase();
+    searchTimeout = setTimeout(() => {
+      ['easy','medium','hard'].forEach(l => renderList(l, val));
+      // switch to first level with results
+      if (val) {
+        const order = ['easy','medium','hard'];
+        for (const l of order) {
+          if (data[l].some(i => i.q.toLowerCase().includes(val) || i.a.toLowerCase().includes(val))) {
+            switchTab(l); break;
+          }
+        }
+      }
+    }, 200);
+  });
+
+  // Scroll to top button
+  window.addEventListener('scroll', () => {
+    document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 300);
+  });
+
+  // Init
+  renderList('easy');
+  renderList('medium');
+  renderList('hard');
+</script>
+</body>
+</html>
